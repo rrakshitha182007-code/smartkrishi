@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Krishi | Smart Agriculture</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f5f8f0;
+    color:#26382c;
+    line-height:1.6;
+}
+
+header{
+    background:#103d27;
+    color:white;
+    padding:16px 6%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+}
+
+.logo{
+    font-size:26px;
+    font-weight:bold;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+    font-size:15px;
+}
+
+nav a:hover{
+    color:#d7f0b2;
+}
+
+/* Homepage banner */
+
+.hero{
+    min-height:510px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:70px 20px;
+    color:white;
+
+    background:
+    linear-gradient(rgba(9,40,20,.42),rgba(9,40,20,.48)),
+    url("{{ url_for('static', filename='photo2.jpeg') }}")
+    center center/cover no-repeat;
+}
+
+.hero-content{
+    max-width:750px;
+}
+
+.hero h1{
+    font-size:clamp(38px,6vw,65px);
+    font-weight:800;
+    line-height:1.15;
+    margin-bottom:18px;
+    text-shadow:2px 3px 8px #000;
+}
+
+.hero p{
+    font-size:19px;
+    margin-bottom:28px;
+    text-shadow:1px 2px 5px #000;
+}
+
+.get-started{
+    display:inline-block;
+    background:#d7f0b2;
+    color:#174b2d;
+    padding:14px 35px;
+    border-radius:30px;
+    font-size:17px;
+    font-weight:bold;
+    text-decoration:none;
+    transition:.3s;
+}
+
+.get-started:hover{
+    background:#ffffff;
+    transform:translateY(-3px);
+}
+
+/* Feature section */
+
+.features{
+    padding:65px 6%;
+    text-align:center;
+}
+
+.section-title{
+    font-size:32px;
+    color:#185b35;
+    margin-bottom:12px;
+}
+
+.section-description{
+    color:#68766a;
+    max-width:700px;
+    margin:0 auto 35px;
+}
+
+.feature-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:25px;
+    max-width:1150px;
+    margin:auto;
+}
+
+.feature-card{
+    background:white;
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:0 5px 20px rgba(0,0,0,.09);
+    transition:.3s;
+    text-align:left;
+}
+
+.feature-card:hover{
+    transform:translateY(-7px);
+    box-shadow:0 10px 25px rgba(0,0,0,.14);
+}
+
+.feature-card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+    display:block;
+}
+
+.feature-content{
+    padding:20px;
+}
+
+.feature-content h3{
+    color:#185b35;
+    font-size:21px;
+    margin-bottom:9px;
+}
+
+.feature-content p{
+    color:#68766a;
+    font-size:14px;
+    min-height:65px;
+}
+
+.feature-link{
+    display:inline-block;
+    margin-top:15px;
+    padding:10px 18px;
+    background:#185b35;
+    color:white;
+    text-decoration:none;
+    border-radius:8px;
+    font-weight:bold;
+    font-size:14px;
+}
+
+.feature-link:hover{
+    background:#103d27;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🌱 Smart Krishi</div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="#features">Features</a>
+    </nav>
+</header>
+
+<!-- MAIN HOMEPAGE BANNER -->
+
+<section class="hero">
+    <div class="hero-content">
+
+
+        <a href="#features" class="get-started">
+            Get Started →
+        </a>
+
+    </div>
+</section>
+
+<!-- FOUR MAIN FEATURES -->
+
+<section class="features" id="features">
+
+    <h2 class="section-title">Explore Smart Krishi</h2>
+
+    <p class="section-description">
+        Everything farmers need to make smarter agricultural
+        decisions, protect crops and improve soil health.
+    </p>
+
+    <div class="feature-grid">
+
+        <!-- CROP ADVISORY -->
+
+        <div class="feature-card">
+
+            <img
+            src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800"
+            alt="Agricultural crop field">
+
+            <div class="feature-content">
+
+                <h3>🌾 Crop Advisory</h3>
+
+                <p>
+                Get crop suggestions based on soil type,
+                season, water availability and location.
+                </p>
+
+                <a href="/recommend" class="feature-link">
+                    Explore →
+                </a>
+
+            </div>
+        </div>
+
+        <!-- PESTICIDE GUIDE -->
+
+        <div class="feature-card">
+
+            <img
+            src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=800"
+            alt="Plant leaves">
+
+            <div class="feature-content">
+
+                <h3>🌿 Pesticide Guide</h3>
+
+                <p>
+                Understand common crop problems and learn
+                responsible plant protection practices.
+                </p>
+
+                <a href="/pesticide" class="feature-link">
+                    Explore →
+                </a>
+
+            </div>
+        </div>
+        <!-- ORGANIC FARMING -->
+
+        <div class="feature-card">
+
+            <img
+            src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=800"
+            alt="Organic farming">
+
+            <div class="feature-content">
+
+                <h3>🍃 Organic Farming</h3>
+
+                <p>
+                Discover natural farming methods, composting
+                and sustainable agricultural practices.
+                </p>
+
+                <a href="/organic" class="feature-link">
+                    Explore →
+                </a>
+
+            </div>
+        </div>
+
+        <!-- SOIL INFORMATION -->
+
+        <div class="feature-card">
+
+            <img
+            src="https://images.unsplash.com/photo-1589923188900-85dae523342b?w=800"
+            alt="Healthy fertile soil">
+
+            <div class="feature-content">
+
+                <h3>🌱 Soil Information</h3>
+
+                <p>
+                Learn about soil pH, EC, organic carbon,
+                nutrients and methods to improve soil health.
+                </p>
+
+                <a href="/soil" class="feature-link">
+                    Explore →
+                </a>
+
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ABOUT SECTION -->
+
+<section style="
+    background:#e8f1df;
+    padding:55px 7%;
+    text-align:center;
+">
+
+    <h2 style="color:#185b35;font-size:30px;margin-bottom:15px">
+        About Smart Krishi
+    </h2>
+
+    <p style="max-width:800px;margin:auto;color:#536456">
+        Smart Krishi is an Indian smart agriculture and
+        organic farming advisory platform designed to
+        spread agricultural awareness, encourage responsible
+        pesticide usage and support sustainable farming.
+    </p>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer style="
+    background:#103d27;
+    color:white;
+    text-align:center;
+    padding:30px 15px;
+">
+
+    <h2>🌱 Smart Krishi</h2>
+
+    <p>Healthy Soil • Healthy Crops • Sustainable Farming</p>
+
+    <p style="font-size:13px;margin-top:10px;color:#d7e8d8">
+        © 2026 Smart Krishi | Agricultural Awareness Project
+    </p>
+
+</footer>
+
+</body>
+</html>

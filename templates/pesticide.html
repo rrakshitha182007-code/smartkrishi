@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Krishi - Pesticide Guide</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f8f1;
+            color: #263b29;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #14532d;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        header h1 {
+            font-size: 25px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .hero {
+            background: linear-gradient(
+                rgba(10, 55, 27, 0.78),
+                rgba(10, 55, 27, 0.78)
+            ), url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1400");
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 75px 20px;
+        }
+
+        .hero h2 {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            font-size: 17px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 35px auto;
+        }
+
+        .section-title {
+            color: #176b38;
+            margin-bottom: 18px;
+            font-size: 25px;
+        }
+
+        .intro {
+            margin-bottom: 25px;
+            color: #607060;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit, minmax(220px, 1fr)
+            );
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 13px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+            border-top: 4px solid #39945a;
+        }
+
+        .card h3 {
+            color: #176b38;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #5e6e60;
+            font-size: 14px;
+        }
+
+        .panel {
+            background: white;
+            padding: 25px;
+            border-radius: 13px;
+            margin-top: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 7px;
+            font-weight: bold;
+        }
+
+        select, input, textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd8ca;
+            border-radius: 8px;
+            background: #fbfdfb;
+            font-size: 15px;
+        }
+
+        button {
+            background: #23834b;
+            color: white;
+            border: none;
+            padding: 13px 20px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background: #14532d;
+        }
+
+        .notice {
+            background: #fff5dc;
+            border-left: 5px solid #d89b20;
+            padding: 17px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .safe {
+            background: #e7f5e9;
+            border-left: 5px solid #23834b;
+            padding: 17px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .resource-link {
+            color: #176b38;
+            font-weight: bold;
+        }
+
+        footer {
+            background: #14532d;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 50px;
+        }
+
+        @media(max-width: 600px) {
+            .hero h2 {
+                font-size: 27px;
+            }
+
+            header {
+                flex-direction: column;
+            }
+
+            .container {
+                width: 92%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🌱 Smart Krishi</h1>
+    <a href="/">← Back to Home</a>
+</header>
+
+<section class="hero">
+    <h2>🌿 Pesticide & Crop Protection Guide</h2>
+    <p>
+        Identify crop problems, explore safer control methods
+        and protect your harvest.
+    </p>
+</section>
+
+<div class="container">
+
+    <h2 class="section-title">
+        Welcome to Crop Protection Centre
+    </h2>
+
+    <p class="intro">
+        Explore crop problems, pest symptoms, disease
+        management, biological control and pesticide safety.
+        Always confirm a diagnosis before treating a crop.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>🐛 Pest Identification</h3>
+            <p>
+                Learn about common crop insects,
+                their damage and prevention.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🍃 Disease Guide</h3>
+            <p>
+                Explore common fungal, bacterial
+                and other crop diseases.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🌾 Weed Management</h3>
+            <p>
+                Learn about weed prevention,
+                crop rotation and control methods.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🛡️ Safe Pesticide Use</h3>
+            <p>
+                Understand protective equipment,
+                label instructions and safe handling.
+            </p>
+        </div>
+
+    </div>
+</div>
+<div class="container">
+
+    <h2 class="section-title">🔍 Crop Problem Explorer</h2>
+
+    <p class="intro">
+        Select your crop and the problem you observe.
+        This guide provides preliminary information,
+        not a confirmed diagnosis.
+    </p>
+
+    <div class="panel">
+
+        <form id="pestForm">
+
+            <label>Select Your Crop</label>
+            <select id="crop" required>
+                <option value="">Choose a crop</option>
+                <option>Paddy / Rice</option>
+                <option>Tomato</option>
+                <option>Cotton</option>
+                <option>Maize</option>
+                <option>Chilli</option>
+                <option>Groundnut</option>
+                <option>Wheat</option>
+                <option>Sugarcane</option>
+                <option>Brinjal</option>
+                <option>Potato</option>
+                <option>Onion</option>
+                <option>Turmeric</option>
+                <option>Soybean</option>
+                <option>Banana</option>
+                <option>Other</option>
+            </select>
+
+            <label>What problem do you observe?</label>
+            <select id="problem" required>
+                <option value="">Choose a problem</option>
+                <option value="holes">Holes in leaves</option>
+                <option value="yellow">Yellow leaves</option>
+                <option value="spots">Brown or black spots</option>
+                <option value="curl">Curled leaves</option>
+                <option value="wilting">Plant wilting</option>
+                <option value="insects">Visible insects</option>
+                <option value="stem">Stem damage</option>
+                <option value="fruit">Fruit damage</option>
+                <option value="white">White powder or growth</option>
+                <option value="weeds">Unwanted weeds</option>
+                <option value="other">Other symptoms</option>
+            </select>
+
+            <label>How severe is the damage?</label>
+            <select id="severity" required>
+                <option value="">Choose severity</option>
+                <option value="low">Low – few plants affected</option>
+                <option value="medium">Medium – several plants affected</option>
+                <option value="high">High – large area affected</option>
+            </select>
+
+            <label>Describe the problem (optional)</label>
+            <textarea id="description" rows="3"
+                placeholder="Describe what you see..."></textarea>
+
+            <button type="submit">🔎 Explore Management Advice</button>
+
+        </form>
+
+        <div id="pestResult" class="safe" hidden></div>
+
+    </div>
+
+    <h2 class="section-title" style="margin-top:35px;">
+        🌿 Integrated Pest Management (IPM)
+    </h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>🌱 Cultural Control</h3>
+            <p>
+                Crop rotation, field sanitation, healthy seeds,
+                balanced fertilizer and suitable planting time.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🪤 Mechanical Control</h3>
+            <p>
+                Hand removal where practical, physical barriers,
+                and suitable monitoring or sticky traps.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🐞 Biological Control</h3>
+            <p>
+                Encourage beneficial insects and use
+                approved biological control agents.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🧴 Chemical Control</h3>
+            <p>
+                Consider a registered pesticide only when
+                necessary and when its label permits that crop
+                and target pest.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+document.getElementById("pestForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const crop = document.getElementById("crop").value;
+    const problem = document.getElementById("problem").value;
+    const severity = document.getElementById("severity").value;
+    const description = document.getElementById("description").value;
+
+    const advice = {
+        holes: "Inspect leaves, including their undersides, for caterpillars, beetles or other feeding insects. Remove pests manually where practical and monitor damage.",
+        yellow: "Yellowing can result from nutrient deficiency, water stress, root damage or pests. Check drainage, roots and soil nutrients before choosing a treatment.",
+        spots: "Leaf spots can have fungal, bacterial or other causes. Avoid unnecessary leaf wetting, remove badly affected debris where appropriate and seek a diagnosis.",
+        curl: "Leaf curling may be associated with sucking insects, viruses, herbicide injury or environmental stress. Inspect for aphids, whiteflies and mites.",
+        wilting: "Check soil moisture, drainage and roots. Wilting may result from drought, waterlogging or root diseases. Do not assume it is caused by insects.",
+        insects: "Photograph the insect and inspect the affected plant. Identify the pest and beneficial insects before deciding on a control method.",
+        stem: "Inspect damaged stems for borers, wounds or disease. Remove severely damaged material when appropriate and ask an agricultural expert to identify the cause.",
+        fruit: "Check fruit for feeding holes, rot, insects and damage patterns. Remove affected fruit where appropriate and monitor nearby plants.",
+        white: "White growth may be fungal growth, insect wax or mineral residue. Inspect carefully and obtain confirmation before applying any treatment.",
+        weeds: "Identify the weed species and growth stage. Consider mulching, hand weeding, crop rotation and suitable mechanical control.",
+        other: "Take clear photographs of the whole plant and affected area. Record when symptoms started and consult a local agricultural expert."
+    };
+
+    const result = document.getElementById("pestResult");
+
+    result.hidden = false;
+
+    result.innerHTML =
+        "<h3>🌿 Preliminary Crop Protection Guidance</h3>" +
+        "<p><strong>Crop:</strong> " + crop + "</p>" +
+        "<p><strong>Observed problem:</strong> " + problem + "</p>" +
+        "<p><strong>Damage level reported:</strong> " + severity + "</p>" +
+        "<p><strong>Guidance:</strong> " + advice[problem] + "</p>" +
+        (description ? "<p><strong>Your description:</strong> " +
+            description.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;") +
+            "</p>" : "") +
+        "<p><strong>Next step:</strong> Take photographs and confirm the cause with a qualified agricultural officer before using pesticides.</p>" +
+        "<p><strong>Important:</strong> This is a symptom-based guide, not an AI diagnosis or a pesticide prescription.</p>";
+
+    result.scrollIntoView({behavior: "smooth", block: "center"});
+});
+</script>
+<div class="container">
+
+    <h2 class="section-title">🛡️ Pesticide Safety Centre</h2>
+
+    <p class="intro">
+        Safe pesticide handling protects farmers, families,
+        consumers, animals and the environment.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>🥽 Protective Equipment</h3>
+            <p>
+                Wear label-required gloves, protective clothing,
+                footwear, eye protection and suitable respiratory
+                protection when specified by the product label.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>📋 Read the Label</h3>
+            <p>
+                Check the registered crop and pest use,
+                application directions, warnings, re-entry period
+                and pre-harvest interval.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🏠 Safe Storage</h3>
+            <p>
+                Keep products in their original labelled containers,
+                locked away from children, food, animal feed
+                and water sources.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>♻️ Safe Disposal</h3>
+            <p>
+                Follow the label and local authority instructions.
+                Never reuse pesticide containers for household
+                purposes or dispose of chemicals in drains.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="notice">
+        <h3>⚠️ Important Emergency Guidance</h3>
+        <p>
+            If pesticide exposure is suspected, stop work and
+            move away from the contaminated area if safe.
+            Remove contaminated clothing and rinse affected
+            skin or eyes with plenty of clean water.
+        </p>
+        <p>
+            Seek urgent medical help. Do not induce vomiting
+            unless instructed by a medical professional.
+            Take the pesticide container or label to the hospital
+            if it is safe to do so.
+        </p>
+        <p>
+            In India, call 112 for emergency assistance.
+        </p>
+    </div>
+
+    <h2 class="section-title" style="margin-top:35px;">
+        🌿 Natural and Biological Pest Management
+    </h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>🍃 Neem-based Products</h3>
+            <p>
+                Certain registered neem-based products can
+                help manage specific pests. Follow the
+                approved label instructions.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🐞 Beneficial Insects</h3>
+            <p>
+                Ladybird beetles, lacewings and parasitoids
+                can help naturally suppress certain pest
+                populations.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🦠 Biological Agents</h3>
+            <p>
+                Approved agents such as Bacillus thuringiensis
+                may help control particular insect larvae.
+                Use only for their registered targets.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🌾 Preventive Farming</h3>
+            <p>
+                Use healthy planting material, crop rotation,
+                field sanitation, suitable spacing and regular
+                field monitoring.
+            </p>
+        </div>
+
+    </div>
+
+    <h2 class="section-title" style="margin-top:35px;">
+        🇮🇳 Official Agricultural Resources
+    </h2>
+
+    <div class="panel">
+
+        <p>
+            Use these official resources to verify agricultural
+            information and find expert guidance.
+        </p>
+
+        <p style="margin-top:15px;">
+            🔗 <a class="resource-link"
+            href="https://ppqs.gov.in/" target="_blank"
+            rel="noopener">Directorate of Plant Protection,
+            Quarantine and Storage</a>
+        </p>
+
+        <p style="margin-top:15px;">
+            🔗 <a class="resource-link"
+            href="https://icar.gov.in/" target="_blank"
+            rel="noopener">Indian Council of Agricultural Research (ICAR)</a>
+        </p>
+
+        <p style="margin-top:15px;">
+            🔗 <a class="resource-link"
+            href="https://agmarknet.gov.in/" target="_blank"
+            rel="noopener">AGMARKNET – Agricultural Market Information</a>
+        </p>
+
+        <p style="margin-top:15px;">
+            🔗 <a class="resource-link"
+            href="https://mkisan.gov.in/" target="_blank"
+            rel="noopener">mKisan – Farmer Advisory Services</a>
+        </p>
+
+        <p style="margin-top:15px;">
+            🔗 <a class="resource-link"
+            href="https://www.indiacode.nic.in/" target="_blank"
+            rel="noopener">India Code – Government legislation</a>
+        </p>
+
+    </div>
+
+    <h2 class="section-title" style="margin-top:35px;">
+        ✅ Farmer's Crop Protection Checklist
+    </h2>
+
+    <div class="panel">
+
+        <label>
+            <input type="checkbox" style="width:auto;">
+            I inspected my crops regularly.
+        </label>
+
+        <label>
+            <input type="checkbox" style="width:auto;">
+            I identified the pest or disease before treatment.
+        </label>
+
+        <label>
+            <input type="checkbox" style="width:auto;">
+            I checked the official product label.
+        </label>
+
+        <label>
+            <input type="checkbox" style="width:auto;">
+            I arranged the required protective equipment.
+        </label>
+
+        <label>
+            <input type="checkbox" style="width:auto;">
+            I checked weather conditions and label restrictions.
+        </label>
+
+        <label>
+            <input type="checkbox" style="width:auto;">
+            I planned safe storage and disposal.
+        </label>
+
+    </div>
+
+    <div class="safe">
+        <h3>🌱 Smart Krishi Reminder</h3>
+        <p>
+            A healthy crop starts with prevention, correct
+            identification and responsible pest management.
+            Chemical pesticides should be considered only
+            when necessary and according to approved labels.
+        </p>
+    </div>
+
+</div>
+
+<footer>
+    <h3>🌱 Smart Krishi</h3>
+    <p>Smart Farming | Safe Farming | Better Future</p>
+    <p>© 2026 Smart Krishi</p>
+</footer>
+
+</body>
+</html>
+

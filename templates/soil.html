@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Krishi | Soil Health</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--green:#185b35;--deep:#103d27;--lime:#d7f0b2;--cream:#f6f8ef;--ink:#26382c}
+body{font-family:Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.65}
+header{background:var(--deep);color:white;padding:16px 6%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-size:23px;font-weight:800;letter-spacing:.2px}
+header a{color:white;text-decoration:none;border:1px solid #ffffff70;padding:8px 14px;border-radius:22px;font-size:14px}
+.hero{min-height:430px;padding:70px 7%;display:flex;align-items:center;color:white;background:linear-gradient(90deg,rgba(9,44,26,.88),rgba(9,44,26,.35)),url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1600&q=85") center/cover}
+.hero-content{max-width:650px}
+.eyebrow{display:inline-block;background:#d7f0b2;color:#174b2d;padding:6px 13px;border-radius:30px;font-weight:bold;font-size:12px;letter-spacing:1px;text-transform:uppercase}
+.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.12;margin:18px 0}
+.hero p{font-size:17px;max-width:570px;color:#f0f7ee}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-block;text-decoration:none;border:0;border-radius:25px;padding:12px 20px;background:#d7f0b2;color:#174b2d;font-weight:bold;cursor:pointer}
+.btn.secondary{background:#ffffff20;color:white;border:1px solid #ffffff90}
+.container{width:91%;max-width:1160px;margin:38px auto}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;flex-wrap:wrap;margin:42px 0 18px}
+.section-head h2{font-size:27px;color:var(--green);line-height:1.2}
+.section-head p{color:#657468;max-width:560px;font-size:14px}
+.intro{font-size:16px;color:#58685c;max-width:900px}
+.photo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin:22px 0}
+.photo-card{background:white;border-radius:16px;overflow:hidden;box-shadow:0 7px 22px #1d402012;transition:.2s}
+.photo-card:hover{transform:translateY(-4px)}
+.photo-card img{width:100%;height:170px;object-fit:cover;display:block}
+.photo-card .inside{padding:17px}
+.photo-card h3{color:var(--green);font-size:18px;margin-bottom:6px}
+.photo-card p{font-size:14px;color:#617064}
+.tag{display:inline-block;background:#edf5e7;color:#27613a;border-radius:20px;padding:4px 10px;font-size:11px;font-weight:bold;margin-bottom:8px}
+.feature-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:22px 0}
+.feature{background:#e7f1df;border-radius:13px;padding:17px}
+.feature strong{display:block;color:var(--green);font-size:21px}
+.feature span{font-size:13px;color:#5e6e61}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center;margin:25px 0}
+.two-col img{width:100%;height:290px;object-fit:cover;border-radius:17px;box-shadow:0 7px 20px #1d402018}
+.panel{background:white;border-radius:16px;padding:24px;box-shadow:0 7px 22px #1d402010;margin:20px 0}
+.panel h3{color:var(--green);margin-bottom:9px}
+ul,ol{padding-left:22px}
+li{margin:7px 0}
+.notice{background:#fff2d8;border-left:5px solid #d69a26;padding:16px;border-radius:10px;margin:20px 0}
+.info{background:#e6f2e5;border-left:5px solid #3d9653;padding:16px;border-radius:10px;margin:20px 0}
+label{display:block;font-weight:bold;margin:12px 0 5px}
+input,select{width:100%;padding:12px;border:1px solid #cad7c8;border-radius:9px;background:#fbfdf9;font-size:15px}
+button{background:var(--green);color:white;border:0;border-radius:9px;padding:12px 18px;margin-top:15px;font-weight:bold;font-size:15px;cursor:pointer}
+button:hover{background:var(--deep)}
+.result{display:none;background:#e7f4e9;border-left:5px solid #32894d;padding:17px;border-radius:9px;margin-top:18px}
+.resource-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}
+.resource{display:block;background:#f1f6ec;border-radius:11px;padding:15px;color:var(--green);text-decoration:none;font-weight:bold}
+.resource small{display:block;color:#667468;font-weight:normal;margin-top:4px}
+.checklist label{display:flex;gap:10px;align-items:flex-start;font-weight:normal;margin:12px 0}
+.checklist input{width:auto;margin-top:6px}
+
+/* Smart Krishi video learning section */
+.video-section{background:#edf4e8;padding:25px;border-radius:18px;margin:30px 0}
+.video-intro{color:#617064;margin:8px 0 20px}
+.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.video-card{background:white;border-radius:15px;overflow:hidden;box-shadow:0 7px 22px #1d402015;transition:.2s}
+.video-card:hover{transform:translateY(-4px)}
+.video-thumb{height:165px;position:relative;display:flex;align-items:center;justify-content:center;background-size:cover;background-position:center}
+.video-thumb:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,35,19,.65),rgba(5,35,19,.12))}
+.play-icon{position:relative;z-index:1;width:58px;height:58px;border-radius:50%;background:#d7f0b2;color:#174b2d;display:flex;align-items:center;justify-content:center;font-size:25px;padding-left:4px;box-shadow:0 3px 14px #0005}
+.video-info{padding:16px}
+.video-info h3{color:var(--green);font-size:18px;margin:5px 0}
+.video-info p{color:#617064;font-size:14px;min-height:48px}
+.video-label{display:inline-block;background:#e7f1df;color:#185b35;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:bold}
+.video-link{display:inline-block;margin-top:12px;color:#185b35;font-weight:bold;text-decoration:none;border-bottom:1px solid #185b35;padding-bottom:2px}
+.video-link:hover{color:#103d27}
+footer{background:var(--deep);color:white;text-align:center;padding:30px 15px;margin-top:45px}
+footer p{color:#d9e9db;font-size:13px}
+.small{font-size:12px;color:#6b776d}
+@media(max-width:700px){.hero{min-height:390px;padding:55px 6%}.two-col{grid-template-columns:1fr}.two-col img{height:220px}.section-head h2{font-size:23px}.video-section{padding:17px}.video-thumb{height:180px}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">🌱 Smart Krishi</div>
+<a href="/">← Back to Home</a>
+</header>
+
+<section class="hero">
+<div class="hero-content">
+<span class="eyebrow">Grow from the ground up</span>
+<h1>Healthy Soil.<br>Stronger Harvests.</h1>
+<p>Discover what your soil needs, understand soil test reports and learn practical ways to protect the living foundation of your farm.</p>
+<div class="hero-buttons">
+<a class="btn" href="#soil-test">Explore Soil Test Tool</a>
+<a class="btn secondary" href="#soil-care">Learn Soil Care</a>
+</div>
+</div>
+</section>
+
+<main class="container">
+<div class="section-head">
+<div><h2>Your soil is your farm's foundation</h2></div>
+<p>Soil health means more than fertility. It includes the soil's physical structure, chemical balance and living organisms.</p>
+</div>
+<p class="intro">Healthy soil supports roots, stores and moves water, cycles nutrients and provides habitat for organisms. The right management depends on your soil type, crop, climate and laboratory results.</p>
+
+<div class="feature-strip">
+<div class="feature"><strong>Physical</strong><span>Texture, structure, air, water and drainage</span></div>
+<div class="feature"><strong>Chemical</strong><span>pH, salinity and plant nutrients</span></div>
+<div class="feature"><strong>Biological</strong><span>Microbes, earthworms and organic matter breakdown</span></div>
+<div class="feature"><strong>Practical</strong><span>Test, observe, manage and monitor over time</span></div>
+</div>
+
+<div class="section-head"><h2>Explore the soil essentials</h2><p>Learn the key properties farmers commonly see in a soil test report.</p></div>
+<div class="photo-grid">
+<article class="photo-card">
+<img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=800&q=80" alt="Hands working with healthy garden soil" loading="lazy">
+<div class="inside"><span class="tag">SOIL REACTION</span><h3>Soil pH</h3><p>Shows whether soil is acidic or alkaline. pH affects how available different nutrients are to plants.</p></div>
+</article>
+<article class="photo-card">
+<img src="https://images.unsplash.com/photo-1589923188900-85dae523342b?w=800&q=80" alt="Rich dark soil close up" loading="lazy">
+<div class="inside"><span class="tag">SOIL ORGANIC MATTER</span><h3>Organic Carbon</h3><p>Part of soil organic matter. It contributes to aggregation, nutrient cycling and water-related properties.</p></div>
+</article>
+<article class="photo-card">
+<img src="https://images.unsplash.com/photo-1586771107445-d3ca888129ff?w=800&q=80" alt="Agricultural crop field" loading="lazy">
+<div class="inside"><span class="tag">PLANT NUTRITION</span><h3>NPK Nutrients</h3><p>Nitrogen, phosphorus and potassium support plant growth, roots, energy processes and water regulation.</p></div>
+</article>
+<article class="photo-card">
+<img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=800&q=80" alt="Green crops growing in a farm" loading="lazy">
+<div class="inside"><span class="tag">SOIL SALTS</span><h3>Electrical Conductivity</h3><p>EC is an indicator of soluble salts in a soil extract. Interpretation depends on the laboratory method.</p></div>
+</article>
+</div>
+
+<div class="section-head"><h2>Know your soil type</h2><p>Texture affects how water drains, how much is stored and how easily roots grow.</p></div>
+<div class="photo-grid">
+<article class="photo-card"><img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=800&q=80" alt="Sandy soil and plants" loading="lazy"><div class="inside"><h3>Sandy Soil</h3><p>Often drains quickly and stores less water. Organic matter and careful irrigation can support management.</p></div></article>
+<article class="photo-card"><img src="https://images.unsplash.com/photo-1592982537447-7440770cbfc9?w=800&q=80" alt="Soil and crop growing" loading="lazy"><div class="inside"><h3>Clay Soil</h3><p>Can store considerable water and nutrients, but may drain slowly and compact when worked wet.</p></div></article>
+<article class="photo-card"><img src="https://images.unsplash.com/photo-1499529112087-3cb3b73enze" alt="Farm soil with growing plants" loading="lazy" onerror="this.style.display='none'"><div class="inside"><h3>Loamy Soil</h3><p>A mixture of sand, silt and clay. Many loams offer a useful balance of drainage and water storage.</p></div></article>
+</div>
+<div class="notice"><strong>Remember:</strong> Soil colour alone cannot tell you its fertility. A laboratory test and field observations provide more reliable information.</div>
+
+<div class="section-head"><h2>What do soil test values tell you?</h2><p>Use your laboratory report to understand these common measurements.</p></div>
+<div class="two-col">
+<img src="https://images.unsplash.com/photo-1581093458791-9d42e3c3a8e7?w=1000&q=80" alt="Scientist testing a sample in a laboratory" loading="lazy">
+<div>
+<h3 style="color:#185b35;margin-bottom:10px">Read beyond the numbers</h3>
+<ul>
+<li><b>pH:</b> acidity or alkalinity of the soil.</li>
+<li><b>EC:</b> an indicator of soluble salts.</li>
+<li><b>Organic carbon:</b> one indicator of soil organic matter status.</li>
+<li><b>Nitrogen:</b> important for leaves, stems and proteins.</li>
+<li><b>Phosphorus:</b> involved in energy transfer and root development.</li>
+<li><b>Potassium:</b> supports water regulation and enzyme activity.</li>
+<li><b>Micronutrients:</b> zinc, iron, boron and others needed in small quantities.</li>
+</ul>
+</div>
+</div>
+
+<div class="section-head" id="soil-test"><h2>Interactive soil report guide</h2><p>Enter values from a recent laboratory report to receive simple learning notes.</p></div>
+<div class="panel">
+<form id="soilForm">
+<label for="crop">Which crop are you growing?</label>
+<select id="crop" required><option value="">Select crop</option><option>Rice</option><option>Wheat</option><option>Maize</option><option>Tomato</option><option>Chilli</option><option>Cotton</option><option>Groundnut</option><option>Sugarcane</option><option>Vegetables</option><option>Other</option></select>
+<label for="ph">Soil pH (0–14)</label><input id="ph" type="number" min="0" max="14" step="0.1" placeholder="Example: 6.8">
+<label for="ec">EC (dS/m), if reported</label><input id="ec" type="number" min="0" step="0.01" placeholder="Example: 0.4">
+<label for="oc">Organic carbon (%)</label><input id="oc" type="number" min="0" max="100" step="0.01" placeholder="Example: 0.6">
+<label for="npk">Have N, P and K values on your report?</label><select id="npk"><option value="">Choose</option><option>Yes</option><option>No</option></select>
+<button type="submit">Explain My Entries</button><button type="reset" style="background:#738075;margin-left:7px">Clear</button>
+</form>
+<div class="result" id="soilResult" aria-live="polite"></div>
+<p class="small">Educational guidance only. This tool does not diagnose soil or calculate fertilizer doses.</p>
+</div>
+<div class="section-head"><h2>How to collect a good soil sample</h2><p>A representative sample helps the laboratory provide more useful results.</p></div>
+<div class="two-col">
+<div>
+<ol>
+<li>Ask the soil testing laboratory for the correct sampling depth and quantity for your crop.</li>
+<li>Separate areas that differ in soil type, slope, crop history or management.</li>
+<li>Take several subsamples from each uniform area using clean tools.</li>
+<li>Avoid bunds, manure heaps, compost piles, irrigation channels and recently fertilized spots.</li>
+<li>Mix subsamples from the same area in a clean container, following lab instructions.</li>
+<li>Label the sample with field, location, crop and date.</li>
+<li>Submit it to a recognised soil testing laboratory.</li>
+</ol>
+</div>
+<img src="https://images.unsplash.com/photo-1592982537447-7440770cbfc9?w=1000&q=80" alt="Farmland where soil samples can be collected" loading="lazy">
+</div>
+
+<div class="section-head" id="soil-care"><h2>Give your soil the care it deserves</h2><p>Practical management ideas that can help protect soil over time.</p></div>
+<div class="photo-grid">
+<article class="photo-card"><img src="https://images.unsplash.com/photo-1589923188900-85dae523342b?w=800&q=80" alt="Compost and soil" loading="lazy"><div class="inside"><h3>Add suitable organic matter</h3><p>Use well-managed compost and recycle crop residues where safe and practical.</p></div></article>
+<article class="photo-card"><img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=800&q=80" alt="Crop rotation and green crops" loading="lazy"><div class="inside"><h3>Rotate crops</h3><p>Use suitable crop sequences and legumes to diversify the system and support nutrient cycling.</p></div></article>
+<article class="photo-card"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800&q=80" alt="Field landscape" loading="lazy"><div class="inside"><h3>Protect the soil surface</h3><p>Cover crops, mulch and erosion-control measures can reduce exposure to wind and rain.</p></div></article>
+<article class="photo-card"><img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?w=800&q=80" alt="Natural landscape and vegetation" loading="lazy"><div class="inside"><h3>Manage water wisely</h3><p>Plan irrigation and drainage to reduce water stress and prolonged waterlogging.</p></div></article>
+</div>
+
+<div class="section-head"><h2>Common soil challenges</h2></div>
+<div class="photo-grid">
+<div class="photo-card"><div class="inside"><h3>Acidity or alkalinity</h3><p>Can change nutrient availability. Use lab results before considering amendments such as lime or other treatments.</p></div></div>
+<div class="photo-card"><div class="inside"><h3>Salinity</h3><p>Excess soluble salts can make water uptake difficult. Diagnosis may require soil and irrigation-water testing.</p></div></div>
+<div class="photo-card"><div class="inside"><h3>Erosion</h3><p>Wind and water can remove topsoil. Vegetative cover and locally suitable barriers can reduce losses.</p></div></div>
+<div class="photo-card"><div class="inside"><h3>Compaction</h3><p>Repeated traffic, especially on wet soil, can restrict pores and root growth.</p></div></div>
+</div>
+
+<!-- NEW: Smart Krishi Video Academy -->
+<div class="section-head">
+ <div><h2>🎬 Smart Krishi Video Academy</h2></div>
+ <p>Explore video lessons on soil testing, soil pH, EC, soil sampling and organic soil care.</p>
+</div>
+<div class="video-section">
+ <h2 style="color:#185b35">Learn visually. Farm confidently. 🌱</h2>
+ <p class="video-intro">Choose a lesson to open relevant educational videos on YouTube. Search results may include lessons from ICAR, Krishi Vigyan Kendras and agricultural universities.</p>
+ <div class="video-grid">
+  <article class="video-card">
+   <div class="video-thumb" style="background-image:url('https://images.unsplash.com/photo-1589923188900-85dae523342b?w=800&q=80')"><span class="play-icon">▶</span></div>
+   <div class="video-info"><span class="video-label">SOIL TESTING</span><h3>How to Collect a Soil Sample</h3><p>Learn how to collect and prepare a representative field soil sample.</p><a class="video-link" href="https://www.youtube.com/results?search_query=ICAR+KVK+how+to+collect+soil+sample+soil+testing" target="_blank" rel="noopener">Watch soil sampling videos ↗</a></div>
+  </article>
+  <article class="video-card">
+   <div class="video-thumb" style="background-image:url('https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=800&q=80')"><span class="play-icon">▶</span></div>
+   <div class="video-info"><span class="video-label">SOIL pH</span><h3>Understanding Soil pH</h3><p>Discover acidic, neutral and alkaline soil and why pH matters to crops.</p><a class="video-link" href="https://www.youtube.com/results?search_query=ICAR+soil+pH+explained+agriculture" target="_blank" rel="noopener">Watch soil pH videos ↗</a></div>
+  </article>
+  <article class="video-card">
+   <div class="video-thumb" style="background-image:url('https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=800&q=80')"><span class="play-icon">▶</span></div>
+   <div class="video-info"><span class="video-label">SOIL EC</span><h3>Electrical Conductivity (EC)</h3><p>Understand what EC indicates and how soluble salts are assessed.</p><a class="video-link" href="https://www.youtube.com/results?search_query=soil+electrical+conductivity+EC+explained+agriculture+ICAR" target="_blank" rel="noopener">Watch soil EC videos ↗</a></div>
+  </article>
+  <article class="video-card">
+   <div class="video-thumb" style="background-image:url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800&q=80')"><span class="play-icon">▶</span></div>
+   <div class="video-info"><span class="video-label">SOIL HEALTH</span><h3>Soil Health Card Explained</h3><p>Learn how to read soil health information and understand the report.</p><a class="video-link" href="https://www.youtube.com/results?search_query=Government+of+India+Soil+Health+Card+explained" target="_blank" rel="noopener">Watch soil health card videos ↗</a></div>
+  </article>
+  <article class="video-card">
+   <div class="video-thumb" style="background-image:url('https://images.unsplash.com/photo-1586771107445-d3ca888129ff?w=800&q=80')"><span class="play-icon">▶</span></div>
+   <div class="video-info"><span class="video-label">SOIL NUTRIENTS</span><h3>NPK and Plant Nutrition</h3><p>Explore the roles of nitrogen, phosphorus and potassium in crop growth.</p><a class="video-link" href="https://www.youtube.com/results?search_query=ICAR+NPK+soil+nutrients+plant+nutrition" target="_blank" rel="noopener">Watch NPK lessons ↗</a></div>
+  </article>
+  <article class="video-card">
+   <div class="video-thumb" style="background-image:url('https://images.unsplash.com/photo-1472396961693-142e6e269027?w=800&q=80')"><span class="play-icon">▶</span></div>
+   <div class="video-info"><span class="video-label">ORGANIC FARMING</span><h3>Compost and Soil Improvement</h3><p>See how compost, crop residues and cover crops can support soil health.</p><a class="video-link" href="https://www.youtube.com/results?search_query=ICAR+organic+manure+compost+soil+health+farmers" target="_blank" rel="noopener">Watch soil care videos ↗</a></div>
+  </article>
+ </div>
+</div>
+
+<div class="section-head"><h2>Farmer's soil-care checklist</h2><p>Tick each action as you complete it.</p></div>
+<div class="panel checklist">
+<label><input type="checkbox"> I have divided my field into uniform soil areas.</label>
+<label><input type="checkbox"> I have collected a representative soil sample.</label>
+<label><input type="checkbox"> I have requested a laboratory soil test.</label>
+<label><input type="checkbox"> I will follow crop-specific nutrient recommendations.</label>
+<label><input type="checkbox"> I will protect the soil from erosion.</label>
+<label><input type="checkbox"> I will monitor irrigation and drainage.</label>
+<label><input type="checkbox"> I will keep soil test reports for comparison.</label>
+</div>
+
+<div class="section-head"><h2>Trusted agricultural resources in India</h2></div>
+<div class="resource-grid">
+<a class="resource" href="https://soilhealth.dac.gov.in/" target="_blank" rel="noopener">Soil Health Card Portal<small>Government soil health card information</small></a>
+<a class="resource" href="https://icar.gov.in/" target="_blank" rel="noopener">ICAR<small>Indian Council of Agricultural Research</small></a>
+<a class="resource" href="https://agriwelfare.gov.in/" target="_blank" rel="noopener">Agriculture Department<small>Government schemes and farmer information</small></a>
+<a class="resource" href="https://kvk.icar.gov.in/" target="_blank" rel="noopener">Krishi Vigyan Kendra<small>Find agricultural extension support</small></a>
+</div>
+
+<div class="notice"><b>Important:</b> This Smart Krishi page is an educational guide. It is not currently connected to a live soil-testing database, laboratory or government API. Use a recognised laboratory report and local agricultural expert for crop-specific fertilizer or soil-amendment recommendations.</div>
+</main>
+
+<footer><h3>🌱 Smart Krishi</h3><p>Healthy Soil • Healthy Crops • Sustainable Farming</p><p style="margin-top:8px">Learn • Test • Improve • Grow</p></footer>
+
+<script>
+document.getElementById("soilForm").addEventListener("submit",function(e){
+e.preventDefault();
+const crop=document.getElementById("crop").value;
+const phText=document.getElementById("ph").value;
+const ecText=document.getElementById("ec").value;
+const ocText=document.getElementById("oc").value;
+const npk=document.getElementById("npk").value;
+let notes=[];
+if(phText!==""){
+ const ph=Number(phText);
+ if(ph<0||ph>14){notes.push("Please enter a valid pH value from 0 to 14.");}
+ else if(ph<6){notes.push("The entered pH is on the acidic side. Ask a local soil expert whether acidity management is needed for "+crop+".");}
+ else if(ph<=7.5){notes.push("The entered pH is within a range often suitable for many crops. Confirm suitability for your crop and soil.");}
+ else{notes.push("The entered pH is on the alkaline side. Ask an expert whether nutrient availability needs attention.");}
+}
+if(ecText!==""){notes.push("EC entered: "+Number(ecText)+" dS/m. Compare with your laboratory's interpretation because the test method matters.");}
+if(ocText!==""){notes.push("Organic carbon entered: "+Number(ocText)+"%. Compare this with the rating used by your laboratory and region.");}
+if(npk==="Yes"){notes.push("Review the N, P and K ratings and units on your report. Use crop-specific local recommendations rather than guessing a dose.");}
+if(notes.length===0){notes.push("Enter one or more values from your soil laboratory report to receive learning notes.");}
+const safe=notes.map(n=>n.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])));
+document.getElementById("soilResult").innerHTML="<b>Soil report notes for "+crop+"</b><ul>"+safe.map(n=>"<li>"+n+"</li>").join("")+"</ul><p><b>Next step:</b> Discuss your complete report with your local KVK or soil testing laboratory before applying inputs.</p>";
+document.getElementById("soilResult").style.display="block";
+});
+document.getElementById("soilForm").addEventListener("reset",function(){document.getElementById("soilResult").style.display="none";});
+</script>
+</body>
+</html>

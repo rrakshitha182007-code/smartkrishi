@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Krishi | Organic Farming</title>
+<style>
+:root {
+  --green:#176b45;
+  --deep:#10452f;
+  --lime:#dff2df;
+  --cream:#fbfff8;
+  --gold:#f2b84b;
+  --ink:#24352b;
+  --muted:#607267;
+}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:#f5faf3;
+  color:var(--ink);
+  line-height:1.65;
+}
+header {
+  background:linear-gradient(120deg,rgba(7,55,34,.88),rgba(17,107,69,.72)),
+  url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1800&q=85') center/cover;
+  color:white;
+  padding:24px 7% 76px;
+}
+nav {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:18px;
+  flex-wrap:wrap;
+}
+.brand {font-size:1.35rem;font-weight:800}
+.brand span {color:#c9ef9c}
+nav a {
+  color:white;
+  text-decoration:none;
+  margin:0 8px;
+  font-weight:700;
+}
+.hero {max-width:760px;padding-top:64px}
+.eyebrow {
+  text-transform:uppercase;
+  letter-spacing:2px;
+  color:#d8f3b5;
+  font-weight:800;
+  font-size:.78rem;
+}
+.hero h1 {
+  font-size:clamp(2.2rem,5vw,4.3rem);
+  line-height:1.08;
+  margin:12px 0;
+}
+.hero p {font-size:1.1rem;max-width:650px;color:#f0f8ed}
+.hero-actions {display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.btn {
+  display:inline-block;
+  border:0;
+  border-radius:999px;
+  padding:12px 20px;
+  background:#f2c45d;
+  color:#253b2d;
+  text-decoration:none;
+  font-weight:800;
+  cursor:pointer;
+}
+.btn.light {background:white;color:var(--deep)}
+main {max-width:1180px;margin:auto;padding:0 22px}
+.intro {
+  margin-top:-34px;
+  position:relative;
+  background:white;
+  border-radius:20px;
+  padding:24px 28px;
+  box-shadow:0 12px 35px #153c2417;
+  display:grid;
+  grid-template-columns:1.4fr 1fr;
+  gap:20px;
+  align-items:center;
+}
+.intro h2 {margin:0 0 6px;color:var(--deep)}
+.stats {display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.stat {background:#eff8eb;border-radius:13px;padding:12px;text-align:center}
+.stat strong {display:block;color:var(--green);font-size:1.35rem}
+.stat small {color:var(--muted)}
+section {padding:58px 0}
+.section-head {
+  text-align:center;
+  max-width:760px;
+  margin:0 auto 28px;
+}
+.section-head .tag {
+  color:var(--green);
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:1.6px;
+  font-size:.78rem;
+}
+.section-head h2 {
+  font-size:clamp(1.7rem,3vw,2.5rem);
+  color:var(--deep);
+  margin:6px 0;
+}
+.section-head p {color:var(--muted);margin:0}
+.method-grid {display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.method {
+  background:white;
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 7px 24px #163c2110;
+  border:1px solid #e4eee1;
+}
+.method-top {display:grid;grid-template-columns:145px 1fr;min-height:150px}
+.method img {width:100%;height:100%;min-height:150px;object-fit:cover}
+.method-summary {padding:17px}
+.method-summary h3 {margin:0;color:var(--deep);font-size:1.16rem}
+.method-summary p {margin:6px 0 12px;color:var(--muted);font-size:.92rem}
+.method details {border-top:1px solid #e7eee4}
+.method summary {
+  cursor:pointer;
+  list-style:none;
+  padding:13px 18px;
+  color:var(--green);
+  font-weight:800;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.method summary::-webkit-details-marker {display:none}
+.method summary:after {content:"＋";font-size:1.25rem}
+.method details[open] summary:after {content:"−"}
+.method-content {padding:0 19px 19px;font-size:.94rem}
+.method-content h4 {color:var(--deep);margin:12px 0 4px}
+.method-content ul,.method-content ol {padding-left:21px;margin:5px 0}
+.tip {
+  background:#f0f8e9;
+  border-left:4px solid #80b65b;
+  padding:10px 13px;
+  border-radius:8px;
+  margin:12px 0;
+}
+.video-link {
+  display:inline-block;
+  margin-top:8px;
+  color:#126a45;
+  font-weight:800;
+  text-decoration:none;
+}
+.video-link:hover {text-decoration:underline}
+.photo-strip {display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.photo-strip img {width:100%;height:190px;object-fit:cover;border-radius:16px}
+.panel-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.panel {
+  background:white;
+  border-radius:17px;
+  padding:21px;
+  box-shadow:0 7px 22px #163c2110;
+  border:1px solid #e7efe3;
+}
+.panel .emoji {font-size:1.8rem}
+.panel h3 {margin:8px 0;color:var(--deep)}
+.panel p,.panel li {color:var(--muted);font-size:.94rem}
+.panel ul {padding-left:19px}
+.soft {background:#eaf5e6;border-radius:24px;padding:30px}
+.two-col {display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+.two-col img {width:100%;height:330px;object-fit:cover;border-radius:19px}
+.checklist {background:white;border-radius:18px;padding:22px}
+.checklist label {
+  display:block;
+  padding:9px 0;
+  border-bottom:1px solid #edf1eb;
+  color:#415448;
+}
+.checklist input {accent-color:var(--green);margin-right:9px}
+.progress {height:9px;background:#e7eee4;border-radius:99px;overflow:hidden;margin:12px 0}
+.progress span {display:block;height:100%;width:0;background:#3e9a62;transition:width .2s}
+.calendar {width:100%;border-collapse:collapse;background:white;border-radius:14px;overflow:hidden}
+.calendar th,.calendar td {padding:13px;border-bottom:1px solid #e8efe5;text-align:left;vertical-align:top}
+.calendar th {background:#176b45;color:white}
+.calendar td:first-child {font-weight:800;color:var(--deep);width:22%}
+.faq details {background:white;border-radius:12px;margin:10px 0;padding:14px 17px;border:1px solid #e6eee2}
+.faq summary {cursor:pointer;font-weight:800;color:var(--deep)}
+.faq p {color:var(--muted);margin-bottom:0}
+.resource-links a {color:var(--green);font-weight:700}
+.notice {
+  background:#fff6df;
+  border-left:5px solid var(--gold);
+  padding:15px 18px;
+  border-radius:10px;
+  color:#66512b;
+}
+footer {background:#103e2b;color:#e7f3e7;padding:32px 7%;text-align:center}
+footer p {margin:5px}
+@media(max-width:760px) {
+ .intro,.two-col {grid-template-columns:1fr}
+ .method-grid,.panel-grid {grid-template-columns:1fr}
+ .method-top {grid-template-columns:115px 1fr}
+ .photo-strip {grid-template-columns:1fr 1fr}
+ .photo-strip img {height:145px}
+ .stats {grid-template-columns:repeat(3,1fr)}
+ nav {align-items:flex-start}
+ nav div:last-child {display:flex;flex-wrap:wrap;gap:7px}
+ nav a {margin:0 5px}
+}
+@media(max-width:420px) {
+ .method-top {grid-template-columns:1fr}
+ .method img {height:160px}
+ .photo-strip {grid-template-columns:1fr}
+ .stats {grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<header>
+<nav>
+<div class="brand">🌱 SMART <span>KRISHI</span></div>
+<div>
+<a href="/">Home</a>
+<a href="/recommend">Crop Advisory</a>
+<a href="/pesticide">Pesticide Guide</a>
+<a href="/soil">Soil Health</a>
+</div>
+</nav>
+<div class="hero">
+<div class="eyebrow">Healthy soil • Healthy crops • Healthy future</div>
+<h1>Grow naturally.<br>Harvest sustainably.</h1>
+<p>Explore practical organic farming methods, learn how to use them carefully, and build a farm that supports soil life, biodiversity and long-term productivity.</p>
+<div class="hero-actions">
+<a class="btn" href="#methods">Explore 8 methods ↓</a>
+<a class="btn light" href="#farm-plan">Build my farm plan</a>
+</div>
+</div>
+</header>
+<main>
+<div class="intro">
+<div>
+<h2>What is organic farming?</h2>
+<p>Organic farming is a system that builds soil fertility and manages pests, weeds and water through ecological practices. It emphasizes recycling farm resources, biodiversity and careful use of permitted inputs. Practices should be adapted to the crop, climate and local advice.</p>
+</div>
+<div class="stats">
+<div class="stat"><strong>08</strong><small>Core methods</small></div>
+<div class="stat"><strong>04</strong><small>Farm planning areas</small></div>
+<div class="stat"><strong>01</strong><small>Healthy ecosystem</small></div>
+</div>
+</div>
+
+<section id="methods">
+<div class="section-head">
+<div class="tag">Learn by doing</div>
+<h2>8 useful organic farming methods</h2>
+<p>Open each method to see materials, steps, benefits, precautions and a learning video search. Start small and adapt the method to your farm.</p>
+</div>
+<div class="method-grid">
+
+<article class="method">
+<div class="method-top">
+<img src="https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&w=600&q=80" alt="Compost made from organic matter">
+<div class="method-summary"><h3>1. Composting</h3><p>Turn crop residues and biodegradable farm waste into a soil-improving amendment.</p></div>
+</div>
+<details><summary>Explore method</summary>
+<div class="method-content">
+<h4>Materials</h4>
+<ul><li>Dry leaves, straw and chopped crop residues</li><li>Green weeds or vegetable scraps, animal dung and a little soil</li><li>Water and a shaded composting area</li></ul>
+<h4>How to do it</h4>
+<ol><li>Chop bulky residues into smaller pieces.</li><li>Make alternating layers of dry material and moist green material or dung.</li><li>Keep the pile moist like a squeezed sponge, not waterlogged.</li><li>Turn it periodically to introduce air and allow it to mature.</li><li>Use when it is dark, crumbly and earthy-smelling, with no obvious fresh waste.</li></ol>
+<div class="tip"><b>Benefits:</b> recycles farm waste, improves soil structure and supports soil organisms. <b>Care:</b> immature or poorly managed compost can contain weed seeds or cause crop problems.</div>
+<a class="video-link" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=how+to+make+farm+compost+agriculture">▶ Watch composting lessons</a>
+</div></details>
+</article>
+
+<article class="method">
+<div class="method-top">
+<img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=600&q=80" alt="Green crop growing in a field">
+<div class="method-summary"><h3>2. Green manuring</h3><p>Grow a suitable cover crop and incorporate it to add organic matter.</p></div>
+</div>
+<details><summary>Explore method</summary>
+<div class="method-content">
+<h4>Suitable examples</h4>
+<ul><li>Dhaincha (Sesbania) or sunn hemp where locally suitable</li><li>Choose varieties and sowing windows recommended for your region</li></ul>
+<h4>How to do it</h4>
+<ol><li>Prepare a field or bed with enough moisture for establishment.</li><li>Sow the green manure crop at the locally recommended spacing and seed rate.</li><li>Allow it to grow to the recommended stage, often before flowering or when stems are still manageable.</li><li>Chop and incorporate into moist soil, or use as surface biomass if advised.</li><li>Allow time for decomposition before sowing the next crop.</li></ol>
+<div class="tip"><b>Benefits:</b> adds biomass, protects soil and may improve nutrient cycling. Results depend on crop growth, soil and management.</div>
+<a class="video-link" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=dhaincha+sunn+hemp+green+manuring+India">▶ Watch green-manuring lessons</a>
+</div></details>
+</article>
+</div>
+<article class="method">
+<div class="method-top">
+<img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=600&q=80" alt="Mixed crop rows">
+<div class="method-summary"><h3>3. Legume crop rotation</h3><p>Include suitable legumes in crop rotations to diversify the farm.</p></div>
+</div>
+<details><summary>Explore method</summary>
+<div class="method-content">
+<h4>Examples</h4>
+<ul><li>Chickpea, cowpea, green gram or black gram, depending on season and location.</li><li>Choose a legume suited to your soil, water and next crop.</li></ul>
+<h4>How to do it</h4>
+<ol><li>List the crops grown in each field over recent seasons.</li><li>Avoid repeating the same crop family continuously where rotation can help.</li><li>Plan a suitable legume between other crops.</li><li>Maintain healthy roots and nodulation.</li><li>Manage residues and record crop performance.</li></ol>
+<div class="tip"><b>Benefits:</b> can help break some pest and disease cycles and contribute biologically fixed nitrogen when nodulation is effective. Nitrogen contribution varies.</div>
+<a class="video-link" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=legume+crop+rotation+India+agriculture">▶ Watch crop-rotation lessons</a>
+</div></details>
+</article>
+
+<article class="method">
+<div class="method-top">
+<img src="https://images.unsplash.com/photo-1615671524827-c1fe3973b648?auto=format&fit=crop&w=600&q=80" alt="Earthworms in soil">
+<div class="method-summary"><h3>4. Vermicomposting</h3><p>Use composting earthworms to process suitable organic materials.</p></div>
+</div>
+<details><summary>Explore method</summary>
+<div class="method-content">
+<h4>Materials</h4>
+<ul><li>Suitable composting earthworms from a reliable local source</li><li>Partly decomposed organic matter or pre-composted dung</li><li>Shaded, ventilated bed and clean water</li></ul>
+<h4>How to do it</h4>
+<ol><li>Pre-decompose fresh dung and plant waste so it is no longer hot.</li><li>Prepare a shaded bed with drainage and air movement.</li><li>Add the worms and feed in thin layers.</li><li>Keep the bed evenly moist, never flooded or overheated.</li><li>Harvest the dark, granular vermicompost while separating the worms.</li></ol>
+<div class="tip"><b>Care:</b> avoid fresh hot manure, chemicals, direct sun, waterlogging and overheating.</div>
+<a class="video-link" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=vermicompost+bed+preparation+India">▶ Watch vermicomposting lessons</a>
+</div></details>
+</article>
+
+<article class="method">
+<div class="method-top">
+<img src="https://images.unsplash.com/photo-1592982537447-6f2a6a0b2b8c?auto=format&fit=crop&w=600&q=80" alt="Mulch covering soil">
+<div class="method-summary"><h3>5. Mulching</h3><p>Cover bare soil with suitable plant residues or other appropriate materials.</p></div>
+</div>
+<details><summary>Explore method</summary>
+<div class="method-content">
+<h4>Mulch materials</h4>
+<ul><li>Clean straw, dry leaves and suitable crop residues.</li><li>Other locally approved materials suited to the crop.</li></ul>
+<h4>How to do it</h4>
+<ol><li>Remove problem weeds before laying mulch.</li><li>Spread a loose, even layer over moist soil.</li><li>Keep mulch away from plant stems to reduce rot.</li><li>Check moisture under the mulch and replenish as it decomposes.</li><li>Inspect for rodents, termites or disease where relevant.</li></ol>
+<div class="tip"><b>Benefits:</b> reduces evaporation, moderates soil temperature and can suppress weeds. Avoid diseased residues and overly thick, wet layers around stems.</div>
+<a class="video-link" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=organic+mulching+methods+vegetable+crops">▶ Watch mulching lessons</a>
+</div></details>
+</article>
+
+<article class="method">
+<div class="method-top">
+<img src="https://images.unsplash.com/photo-1560493676-04071c5f467b?auto=format&fit=crop&w=600&q=80" alt="Healthy plants in a garden">
+<div class="method-summary"><h3>6. Biological pest control</h3><p>Conserve or use beneficial organisms as part of integrated pest management.</p></div>
+</div>
+<details><summary>Explore method</summary>
+<div class="method-content">
+<h4>Useful approaches</h4>
+<ul><li>Conserve predators and parasitoids by protecting their habitat.</li><li>Use only quality-assured biological products approved for the crop and pest.</li><li>Combine monitoring, sanitation and physical controls.</li></ul>
+<h4>How to do it</h4>
+<ol><li>Inspect the crop and identify the pest before acting.</li><li>Record pest levels and beneficial insects.</li><li>Remove heavily infested plant parts when appropriate.</li><li>Choose a locally recommended biological control matched to the pest.</li><li>Follow the product label and monitor results.</li></ol>
+<div class="tip"><b>Important:</b> biological control is not a universal cure. Correct identification and timing are essential.</div>
+<a class="video-link" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=biological+control+insect+pests+agriculture+India">▶ Watch biological-control lessons</a>
+</div></details>
+</article>
+
+<article class="method">
+<div class="method-top">
+<img src="https://images.unsplash.com/photo-1463123081488-789f998ac9c4?auto=format&fit=crop&w=600&q=80" alt="Water in an agricultural field">
+<div class="method-summary"><h3>7. Water conservation</h3><p>Save water through careful scheduling, soil cover and efficient irrigation.</p></div>
+</div>
+<details><summary>Explore method</summary>
+<div class="method-content">
+<h4>Practical options</h4>
+<ul><li>Drip or other efficient irrigation where suitable and affordable.</li><li>Mulching, rainwater harvesting and farm ponds where technically appropriate.</li><li>Contour measures on sloping land with technical guidance.</li></ul>
+<h4>How to do it</h4>
+<ol><li>Check soil moisture and crop stage before irrigating.</li><li>Repair leaks and maintain irrigation equipment.</li><li>Water near the root zone and avoid unnecessary runoff.</li><li>Keep soil covered where practical.</li><li>Record irrigation dates and rainfall.</li></ol>
+<div class="tip"><b>Benefits:</b> can reduce water loss and erosion. Storage structures and drainage must be designed safely for local conditions.</div>
+<a class="video-link" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=water+conservation+micro+irrigation+farm+India">▶ Watch water-conservation lessons</a>
+</div></details>
+</article>
+
+<article class="method">
+<div class="method-top">
+<img src="https://images.unsplash.com/photo-1499529112087-3cb3b73f0fe8?auto=format&fit=crop&w=600&q=80" alt="Flowering plants near a field">
+<div class="method-summary"><h3>8. Trap cropping</h3><p>Use a carefully selected companion crop to attract a target pest away from the main crop.</p></div>
+</div>
+<details><summary>Explore method</summary>
+<div class="method-content">
+<h4>Planning</h4>
+<ul><li>Choose a trap crop only when local research supports it for the target pest.</li><li>Trap crops are crop-and-pest specific; one crop will not work for every farm.</li></ul>
+<h4>How to do it</h4>
+<ol><li>Identify the pest and learn its host preference.</li><li>Choose the trap crop and layout recommended locally.</li><li>Monitor both trap and main crops frequently.</li><li>Manage pests on the trap crop before it becomes a breeding source.</li><li>Record whether pest pressure in the main crop changes.</li></ol>
+<div class="tip"><b>Care:</b> a poorly managed trap crop can increase pest numbers. Get crop-specific guidance before adopting it at scale.</div>
+<a class="video-link" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=trap+cropping+integrated+pest+management+agriculture">▶ Watch trap-cropping lessons</a>
+</div></details>
+</article>
+</div>
+
+<div class="photo-strip">
+<img src="https://images.unsplash.com/photo-1499529112087-3cb3b73f0fe8?auto=format&fit=crop&w=700&q=80" alt="Green farm landscape">
+<img src="https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&w=700&q=80" alt="Vegetable crop rows">
+<img src="https://images.unsplash.com/photo-1592982537447-6f2a6a0b2b8c?auto=format&fit=crop&w=700&q=80" alt="Mulched vegetable garden">
+</div>
+</section>
+
+<section id="after-methods">
+<div class="section-head">
+<div class="tag">Beyond the methods</div>
+<h2>More useful knowledge for your farm</h2>
+<p>Organic farming works best when soil, nutrients, crops, pests, water and records are managed together.</p>
+</div>
+<div class="panel-grid">
+<div class="panel"><div class="emoji">🧪</div><h3>Test soil before adding inputs</h3><p>Use a soil test to understand pH, organic carbon and available nutrients. Apply amendments based on test results, crop need and local recommendations—not guesswork.</p></div>
+<div class="panel"><div class="emoji">🌾</div><h3>Feed the soil, not just the crop</h3><p>Recycle safe crop residues, use mature compost and keep soil covered. Combine organic matter with balanced nutrient planning so crops do not suffer from nutrient shortages.</p></div>
+<div class="panel"><div class="emoji">🐞</div><h3>Monitor pests every week</h3><p>Walk through the field, inspect both sides of leaves, note pest numbers and beneficial insects, and act early. Identify the pest before selecting a control.</p></div>
+<div class="panel"><div class="emoji">🌻</div><h3>Encourage farm biodiversity</h3><p>Where appropriate, maintain flowering borders, field margins and varied crop habitats. Avoid practices that destroy beneficial organisms or create invasive-weed problems.</p></div>
+<div class="panel"><div class="emoji">💧</div><h3>Plan water around crop stages</h3><p>Critical stages differ by crop. Check soil moisture, maintain irrigation equipment and avoid both water stress and waterlogging.</p></div>
+<div class="panel"><div class="emoji">📒</div><h3>Keep farm records</h3><p>Record seed, input source, field operations, irrigation, pest observations, harvest and sales. Records help compare results and may be needed for certification.</p></div>
+</div>
+</section>
+
+<section>
+<div class="soft two-col">
+<div>
+<div class="tag">Nutrient planning</div>
+<h2 style="color:var(--deep)">Choose inputs carefully</h2>
+<p>Compost, farmyard manure, green manures and permitted organic inputs can support soil fertility when used correctly. Their nutrient content varies with materials and preparation.</p>
+<ul>
+<li>Use well-decomposed, safe materials.</li>
+<li>Check the source and quality of purchased inputs.</li>
+<li>Do not assume every product labelled “natural” is permitted in certified organic production.</li>
+<li>Base nutrient decisions on soil tests and crop-specific advice.</li>
+</ul>
+<div class="notice"><b>Remember:</b> organic farming does not mean “no nutrients” or “no pest management”. It means managing them through an approved, ecological system.</div>
+</div>
+<img src="https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&w=900&q=85" alt="Rich compost and organic matter">
+</div>
+</section>
+<section id="farm-plan">
+<div class="section-head">
+<div class="tag">Start with a simple plan</div>
+<h2>Your organic farm starter checklist</h2>
+<p>Tick the actions you have completed. Your progress updates automatically.</p>
+</div>
+<div class="checklist">
+<label><input class="task" type="checkbox"> I have identified the crops and fields I want to manage organically.</label>
+<label><input class="task" type="checkbox"> I have arranged a soil test or reviewed recent soil-test results.</label>
+<label><input class="task" type="checkbox"> I have planned composting or another safe way to recycle farm residues.</label>
+<label><input class="task" type="checkbox"> I have selected a suitable crop rotation or cover crop plan.</label>
+<label><input class="task" type="checkbox"> I have a regular field-monitoring plan for pests and beneficial insects.</label>
+<label><input class="task" type="checkbox"> I have checked water availability and irrigation efficiency.</label>
+<label><input class="task" type="checkbox"> I will keep records of seeds, inputs and field operations.</label>
+<div class="progress"><span id="progressBar"></span></div>
+<strong id="progressText">0 of 7 actions completed</strong>
+</div>
+</section>
+
+<section>
+<div class="section-head">
+<div class="tag">Plan across the season</div>
+<h2>Simple seasonal activity guide</h2>
+<p>Adjust these activities to your crop, rainfall and local agricultural advice.</p>
+</div>
+<table class="calendar">
+<thead>
+<tr><th>Stage</th><th>Useful activities</th><th>What to check</th></tr>
+</thead>
+<tbody>
+<tr>
+<td>Before sowing</td>
+<td>Review soil test, plan rotation, arrange quality seed and mature compost.</td>
+<td>Soil moisture, drainage, input quality and local sowing window.</td>
+</tr>
+<tr>
+<td>Crop establishment</td>
+<td>Ensure uniform sowing, manage early weeds and check irrigation.</td>
+<td>Germination, gaps, seedling health and waterlogging.</td>
+</tr>
+<tr>
+<td>Vegetative growth</td>
+<td>Monitor pests, conserve beneficial insects and mulch where suitable.</td>
+<td>Leaf symptoms, pest levels, nutrient stress and moisture.</td>
+</tr>
+<tr>
+<td>Flowering and fruiting</td>
+<td>Protect pollinators, maintain suitable moisture and monitor crop health.</td>
+<td>Flower and fruit set, pest damage and irrigation needs.</td>
+</tr>
+<tr>
+<td>After harvest</td>
+<td>Record yield, safely manage residues and plan the next rotation.</td>
+<td>What worked, input costs, pest history and soil condition.</td>
+</tr>
+</tbody>
+</table>
+</section>
+
+<section>
+<div class="section-head">
+<div class="tag">Avoid common mistakes</div>
+<h2>Organic farming: mistakes to watch for</h2>
+</div>
+<div class="panel-grid">
+<div class="panel">
+<h3>Using unfinished compost</h3>
+<p>Immature compost may harm seedlings or tie up nutrients. Allow proper decomposition and check maturity.</p>
+</div>
+<div class="panel">
+<h3>Applying inputs without testing</h3>
+<p>More manure or amendment is not always better. Excess nutrients can cause imbalances and environmental loss.</p>
+</div>
+<div class="panel">
+<h3>Ignoring pest identification</h3>
+<p>Do not spray or release a biological agent based only on a guess. Identify the pest and confirm the recommended control.</p>
+</div>
+<div class="panel">
+<h3>Changing the whole farm at once</h3>
+<p>Start with a manageable plot, compare results and expand after learning what works locally.</p>
+</div>
+<div class="panel">
+<h3>Assuming organic means certified</h3>
+<p>Certification has standards, records, inspection and conversion requirements. Follow the applicable official system.</p>
+</div>
+<div class="panel">
+<h3>Forgetting farm economics</h3>
+<p>Track labour, input costs, yield, quality and market access—not just the amount harvested.</p>
+</div>
+</div>
+</section>
+
+<section>
+<div class="section-head">
+<div class="tag">Questions farmers ask</div>
+<h2>Organic farming FAQs</h2>
+</div>
+<div class="faq">
+<details>
+<summary>Does organic farming mean no pesticides are ever used?</summary>
+<p>No. Organic systems emphasize prevention and ecological pest management. Some products may be permitted under particular standards, but permission depends on certification rules and product labels. Always check before use.</p>
+</details>
+<details>
+<summary>Will organic farming always give a higher yield?</summary>
+<p>No. Yield depends on crop, soil, weather, pest pressure, management and transition stage. Plan carefully and compare costs and yields over more than one season.</p>
+</details>
+<details>
+<summary>Can I use kitchen waste directly around plants?</summary>
+<p>Raw kitchen waste can attract pests and create odour or hygiene issues. Compost suitable biodegradable waste properly before using it.</p>
+</details>
+<details>
+<summary>How do I sell produce as certified organic?</summary>
+<p>Contact the relevant official certification or local agriculture authority before making a claim. Certification requirements, conversion periods, inspections and records depend on the applicable scheme.</p>
+</details>
+<details>
+<summary>Where should I get crop-specific advice?</summary>
+<p>Contact your nearest Krishi Vigyan Kendra (KVK), State Department of Agriculture, agricultural university or qualified local extension officer.</p>
+</details>
+</div>
+</section>
+
+<section>
+<div class="section-head">
+<div class="tag">Trusted learning</div>
+<h2>Useful official resources in India</h2>
+<p>Use official sources and local experts for crop-specific practices, certification rules and current recommendations.</p>
+</div>
+<div class="panel resource-links">
+<ul>
+<li><a href="https://icar.org.in/" target="_blank" rel="noopener">ICAR – Indian Council of Agricultural Research</a> — agricultural research and institutions.</li>
+<li><a href="https://www.manage.gov.in/" target="_blank" rel="noopener">MANAGE</a> — agricultural extension and farmer learning resources.</li>
+<li><a href="https://pgsindia-ncof.gov.in/" target="_blank" rel="noopener">PGS-India</a> — information about the Participatory Guarantee System for organic certification.</li>
+<li><a href="https://www.apeda.gov.in/" target="_blank" rel="noopener">APEDA</a> — information on India's organic export framework and related programmes.</li>
+</ul>
+</div>
+<p class="notice" style="margin-top:18px">
+<b>Educational guidance only:</b> This page does not diagnose crop problems, provide verified field-specific input doses, or certify a farm. Confirm recommendations with your KVK or agriculture department and follow applicable standards.
+</p>
+</section>
+</main>
+
+<footer>
+<h2>🌱 Smart Krishi</h2>
+<p>Learn better farming practices. Protect soil. Grow a sustainable future.</p>
+<p>Educational information for farmers and learners.</p>
+</footer>
+
+<script>
+(function(){
+ const tasks = [...document.querySelectorAll('.task')];
+ const bar = document.getElementById('progressBar');
+ const text = document.getElementById('progressText');
+
+ function update(){
+   const done = tasks.filter(t => t.checked).length;
+   bar.style.width = (done / tasks.length * 100) + '%';
+   text.textContent = done + ' of ' + tasks.length + ' actions completed';
+ }
+
+ tasks.forEach(task => task.addEventListener('change', update));
+ update();
+})();
+</script>
+</body>
+</html>

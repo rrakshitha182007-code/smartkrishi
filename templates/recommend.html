@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Krishi - Crop Advisory</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f8f1;
+    color: #263b29;
+}
+
+header, footer {
+    background: #14532d;
+    color: white;
+    padding: 22px 8%;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.hero {
+    background: linear-gradient(135deg,#dff0d8,#f5f9ed);
+    text-align: center;
+    padding: 45px 20px;
+}
+
+.hero h2 {
+    color: #14532d;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.container {
+    max-width: 750px;
+    margin: 35px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+.container h2 {
+    text-align: center;
+    color: #176b38;
+    margin-bottom: 15px;
+}
+
+.intro {
+    text-align: center;
+    color: #667466;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+label {
+    display: block;
+    margin: 17px 0 8px;
+    font-weight: bold;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd8ca;
+    border-radius: 8px;
+    font-size: 15px;
+    background: #fbfdfb;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 20px;
+    background: #23834b;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #14532d;
+}
+
+.location-box {
+    padding: 18px;
+    background: #edf7ed;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+#gpsStatus {
+    margin-top: 12px;
+    font-size: 14px;
+    color: #14532d;
+}
+
+.result {
+    background: #e8f5e9;
+    border: 2px solid #75ae7b;
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 25px;
+    line-height: 1.8;
+}
+
+.result h3 {
+    color: #176b38;
+    margin: 12px 0;
+}
+
+.error {
+    background: #ffebee;
+    color: #b71c1c;
+    border: 1px solid #ef9a9a;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.back {
+    display: block;
+    text-align: center;
+    margin-top: 22px;
+    color: #23834b;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    margin-top: 40px;
+}
+
+@media(max-width:600px) {
+    header {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .container {
+        margin: 20px;
+        padding: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🌱 Smart Krishi</h1>
+    <a href="/">Home</a>
+</header>
+
+<section class="hero">
+    <h2>🌾 Crop Advisory System</h2>
+    <p>Get suitable crop suggestions for better farming.</p>
+</section>
+
+<div class="container">
+
+<h2>Enter Your Farming Details</h2>
+
+<p class="intro">
+Provide your farming information below
+to receive preliminary crop suggestions.
+</p>
+
+{% if error %}
+<div class="error">
+    {{ error }}
+</div>
+{% endif %}
+
+{% if recommendation %}
+<div class="result">
+
+    <h3>🌾 Your Crop Recommendation</h3>
+
+    <p><strong>Farmer:</strong> {{ farmer_name }}</p>
+    <p><strong>Village:</strong> {{ village }}</p>
+    <p><strong>District:</strong> {{ district }}</p>
+    <p><strong>Land Size:</strong> {{ land_size }} {{ land_unit }}</p>
+    <p><strong>Soil:</strong> {{ soil_type }}</p>
+    <p><strong>Season:</strong> {{ season }}</p>
+    <p><strong>Water:</strong> {{ water }}</p>
+    <p><strong>GPS Status:</strong> {{ gps_status }}</p>
+
+    <h3>Recommended Crops</h3>
+    <p>{{ recommendation }}</p>
+
+    <h3>💧 Farming Advice</h3>
+    <p>{{ advice }}</p>
+
+</div>
+{% endif %}
+
+<form action="/recommend" method="POST">
+
+    <label>Farmer Name</label>
+    <input type="text" name="farmer_name"
+    placeholder="Enter your name" required maxlength="80">
+
+    <label>Village Name</label>
+    <input type="text" name="village"
+    placeholder="Enter your village" required maxlength="100">
+
+    <label>District Name</label>
+    <input type="text" name="district"
+    placeholder="Enter your district" required maxlength="100">
+
+    <label>Land Size</label>
+    <input type="number" name="land_size"
+    placeholder="Enter land size"
+    min="0.01" step="0.01" required>
+
+    <label>Land Measurement</label>
+    <select name="land_unit" required>
+        <option value="">Choose measurement</option>
+        <option value="Acres">Acres</option>
+        <option value="Hectares">Hectares</option>
+    </select>
+
+    <div class="location-box">
+
+        <label>📍 Verify Your Current Location</label>
+
+        <p>Allow location permission to capture your GPS coordinates.</p>
+
+        <input type="hidden" name="latitude" id="latitude">
+        <input type="hidden" name="longitude" id="longitude">
+
+        <button type="button" onclick="getLocation()">
+            📍 Detect My Location
+        </button>
+
+        <p id="gpsStatus">
+            Location not detected yet.
+        </p>
+
+    </div>
+
+    <label>Select Soil Type</label>
+    <select name="soil_type" required>
+        <option value="">Choose soil type</option>
+        <option>Red Soil</option>
+        <option>Black Soil</option>
+        <option>Alluvial Soil</option>
+        <option>Clay Soil</option>
+        <option>Sandy Soil</option>
+        <option>Loamy Soil</option>
+    </select>
+
+    <label>Select Farming Season</label>
+    <select name="season" required>
+        <option value="">Choose farming season</option>
+        <option value="Rainy Season">🌧️ Rainy Season</option>
+        <option value="Winter Season">❄️ Winter Season</option>
+        <option value="Summer Season">☀️ Summer Season</option>
+    </select>
+
+    <label>Available Water</label>
+    <select name="water" required>
+        <option value="">Choose water availability</option>
+        <option>Low</option>
+        <option>Medium</option>
+        <option>High</option>
+    </select>
+
+    <button type="submit">
+        Get Crop Advice →
+    </button>
+
+</form>
+
+<a href="/" class="back">← Back to Home</a>
+
+</div>
+
+<footer>
+    <p>🌱 Smart Krishi – Smart Farming, Better Future</p>
+    <p>© 2026 Smart Krishi</p>
+</footer>
+
+<script>
+function getLocation() {
+
+    const status = document.getElementById("gpsStatus");
+
+    if (!navigator.geolocation) {
+        status.textContent = "GPS is not supported by this browser.";
+        return;
+    }
+
+    status.textContent = "Detecting location...";
+
+    navigator.geolocation.getCurrentPosition(
+
+        function(position) {
+
+            document.getElementById("latitude").value =
+                position.coords.latitude;
+
+            document.getElementById("longitude").value =
+                position.coords.longitude;
+
+            status.textContent =
+                "✓ GPS coordinates captured successfully!";
+
+        },
+
+        function(error) {
+
+            status.textContent =
+                "Location access failed. Please allow location permission.";
+
+        },
+
+        {
+            enableHighAccuracy: true,
+            timeout: 15000
+        }
+    );
+}
+</script>
+
+</body>
+</html>
